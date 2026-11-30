@@ -1,0 +1,50 @@
+<div class="card shadow" style="max-width: 600px; margin: auto;">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">{{ isEditMode ? 'Edit Reservation' : 'Reservation Form' }}</h4>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+
+      @if (isEditMode) {
+        <div class="mb-3">
+          <label class="form-label">ID</label>
+          <input type="text" class="form-control" [value]="reservationId" disabled />
+        </div>
+      }
+
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-control" formControlName="name"
+               [class.is-invalid]="submitted && f['name'].errors" />
+        <div class="invalid-feedback">Name is required</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Room Number</label>
+        <input type="number" class="form-control" formControlName="roomNumber"
+               [class.is-invalid]="submitted && f['roomNumber'].errors" />
+        <div class="invalid-feedback">Enter a valid room number</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Check-in Time</label>
+        <input type="datetime-local" class="form-control" formControlName="checkInTime"
+               [class.is-invalid]="submitted && f['checkInTime'].errors" />
+        <div class="invalid-feedback">Check-in time is required</div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Check-out Time</label>
+        <input type="datetime-local" class="form-control" formControlName="checkOutTime"
+               [class.is-invalid]="submitted && f['checkOutTime'].errors" />
+        <div class="invalid-feedback">Check-out time is required</div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-warning px-4 me-2">Submit</button>
+        <button type="button" class="btn btn-secondary px-4" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
